@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikolai Pavlov</title>
+<meta name="description" content="Nikolai Pavlov, documentary filmmaker in training. Films, sound design and mountains.">
+<meta property="og:title" content="Nikolai Pavlov">
+<meta property="og:description" content="Documentary filmmaker in training. Films, sound design and mountains.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121A15'/%3E%3Cpath d='M8 50 L26 22 L34 34 L42 24 L56 50Z' fill='%23E9E4D8'/%3E%3Ccircle cx='42' cy='18' r='4' fill='%23D2652F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Caveat:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: a pine forest at dusk. Near-black green ground, lichen greys, bone text, one ember accent.
+   Layout idea: left-aligned, one live moment (a contour map that rises in the hero). */
+:root{
+  --paper:#121A15;
+  --ink:#E9E4D8;
+  --slate:#9AA595;
+  --contour:#2C3A30;
+  --trail:#D2652F;
+  --night:#0C120E;
+  --night-2:#18221B;
+  --snow:#E9E4D8;
+  --dim:#97A391;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --gutter:clamp(20px,5vw,64px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--trail);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.92;text-wrap:balance;letter-spacing:.005em}
+p{max-width:62ch}
+.ph{font-style:italic;color:var(--slate)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,26,21,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--contour)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.nav .mark{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.nav ul{display:flex;gap:clamp(12px,3vw,32px);list-style:none;font-size:16px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:480px){.nav ul{font-size:15px}.nav .mark{font-size:19px}}
+@media(max-width:440px){.nav .mark{display:none}.nav .wrap{justify-content:center}}
+.nav ul a{text-decoration:none;padding:6px 0;background:linear-gradient(var(--trail),var(--trail)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.nav ul a:hover{background-size:100% 2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:620px;display:flex;align-items:flex-end}
+#topo{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .15s linear}
+.summit{position:fixed;transition:opacity .4s;left:74%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--trail)}
+.summit::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--trail);opacity:.55;animation:ping 2.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.hero .wrap{position:relative;padding-block:72px 56px}
+.hero h1{font-weight:900;font-size:clamp(76px,17vw,230px);line-height:.82;margin-left:-.04em}
+.hero .lede{margin-top:28px;font-size:clamp(20px,2.4vw,26px);line-height:1.45;max-width:30ch}
+.hero .row{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.btn{display:inline-block;background:var(--trail);color:#140E0A;padding:14px 26px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.03em;transition:background .2s,transform .2s}
+.btn:hover{background:#E8794A;transform:translateY(-2px)}
+.status{font-size:17px;color:var(--slate);max-width:34ch;line-height:1.4}
+
+/* ---------- work (dark) ---------- */
+.work{background:transparent;color:var(--snow);padding-block:clamp(64px,9vw,120px)}
+.work h2,.craft h2,.mountains h2,.about h2,.contact h2{font-size:clamp(56px,9vw,112px)}
+.work .ph,.craft .ph{color:var(--dim)}
+
+/* ---------- craft (dark, a shade lighter) ---------- */
+.craft{background:transparent;color:var(--snow);padding-block:clamp(64px,9vw,120px)}
+.craft .intro{margin-top:18px;color:var(--dim)}
+.craft h3{font-size:clamp(34px,4.6vw,56px)}
+.cg{margin-top:48px}
+.cmp{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cmp .layer{position:absolute;inset:0}
+.cmp svg{width:100%;height:100%;display:block}
+.cmp .after svg{filter:saturate(1.12) contrast(1.06)}
+.cmp .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp .before svg{filter:saturate(.25) contrast(.58) brightness(1.22)}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--snow);pointer-events:none}
+.handle::after{content:"\2039\2002\203A";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--snow);color:#121A15;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.cmp:focus-within .handle::after{outline:3px solid var(--trail);outline-offset:3px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.lbl{position:absolute;top:14px;font-size:15px;padding:4px 10px;background:rgba(12,18,14,.62);color:var(--snow);pointer-events:none}
+.lbl.l{left:14px}.lbl.r{right:14px}
+.cap{display:grid;gap:8px 56px;margin-top:24px}
+@media(min-width:820px){.cap{grid-template-columns:5fr 6fr;align-items:start}}
+.snd{margin-top:96px}
+.snd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.ab{display:inline-flex;border:1px solid #34443A}
+.ab button{font:inherit;font-size:16px;background:none;color:var(--dim);border:0;padding:10px 18px;cursor:pointer;transition:background .2s,color .2s}
+.ab button[aria-pressed="true"]{background:var(--snow);color:#121A15}
+.player{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;align-items:center}
+.pp{width:64px;height:64px;border-radius:50%;border:2px solid var(--snow);background:none;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.pp:hover{background:var(--trail);border-color:var(--trail)}
+.pp::before{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--snow)}
+.pp.on::before{margin:0;width:20px;height:22px;border:0;border-left:6px solid var(--snow);border-right:6px solid var(--snow)}
+#wave{width:100%;height:88px;display:block;cursor:pointer}
+.time{grid-column:2;font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums}
+.snd .note{margin-top:16px;color:var(--dim);font-size:17px}
+.vid{margin-top:22px;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.vid video{display:block;width:100%;height:100%}
+.work .intro{margin-top:18px;color:var(--dim)}
+.poster{position:relative;display:block;margin-top:48px;aspect-ratio:16/9;overflow:hidden;background:#18221B;text-decoration:none;cursor:pointer}
+.poster svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.poster:hover svg,.poster:hover img{transform:scale(1.04)}
+.play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;border:2px solid var(--snow);background:rgba(12,18,14,.35);display:grid;place-items:center;transition:transform .25s,background .25s}
+.poster:hover .play{transform:scale(1.1);background:var(--trail);border-color:var(--trail)}
+.play::before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent var(--snow)}
+.poster .tag{position:absolute;left:20px;bottom:16px;font-size:16px;font-style:italic;color:var(--snow)}
+.poster .tag.r{left:auto;right:20px;font-style:normal}
+.feature{display:grid;grid-template-columns:1fr;gap:20px 56px;margin-top:32px}
+.feature h3{font-size:clamp(44px,6vw,76px)}
+.feature p{color:#CFCBBE}
+.feature .meta{margin-top:14px;color:var(--dim);font-size:17px}
+@media(min-width:820px){.feature{grid-template-columns:5fr 6fr;align-items:start}}
+.films{display:grid;grid-template-columns:1fr;gap:56px 40px;margin-top:48px}
+@media(min-width:820px){.films{grid-template-columns:1fr 1fr}}
+.films .poster{margin-top:0;aspect-ratio:2/3;background:#0B1520}
+.films{max-width:none}
+@media(min-width:1100px){.films{grid-template-columns:repeat(3,1fr);gap:40px 32px}}
+.films .tag{display:none}
+.films .play{opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s,background .25s}
+.films .poster:hover .play,.films .poster:focus-visible .play{opacity:1;transform:scale(1)}
+button.poster{border:0;padding:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
+.zoom{position:absolute;left:50%;bottom:20px;transform:translate(-50%,8px);padding:8px 16px;border-radius:999px;background:rgba(233,228,216,.94);color:#121A15;font-size:16px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.poster:hover .zoom,.poster:focus-visible .zoom{opacity:1;transform:translate(-50%,0)}
+@media(hover:none){.zoom{opacity:1;transform:translate(-50%,0)}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,10,7,.94);display:grid;place-items:center;padding:clamp(12px,3vw,40px);opacity:0;transition:opacity .25s}
+.lb[hidden]{display:none}
+.lb.open{opacity:1}
+.lb.doc{place-items:start center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.lb.doc img{max-height:none;width:min(900px,100%)}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid #4A5A4D}
+.linkbtn:hover{border-color:var(--trail)}
+.lb img{max-width:100%;max-height:calc(100vh - 2*clamp(12px,3vw,40px));width:auto;height:auto;display:block;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.96);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lb.open img{transform:scale(1)}
+.lb-close{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--snow);color:#121A15;font-size:28px;line-height:1;cursor:pointer}
+.lb-close:hover{background:var(--trail);color:var(--snow)}
+.watch{display:inline-block;margin-top:12px;font-size:17px;text-decoration:none;border-bottom:1px solid var(--trail)}
+.watch:hover{color:#F0A27A}
+.film h3{font-size:clamp(36px,4.4vw,56px);margin-top:22px}
+.film .meta{margin-top:8px;color:var(--dim);font-size:17px}
+.film .logline{margin-top:10px;color:#CFCBBE}
+.next{margin-top:clamp(72px,9vw,112px);padding-top:40px;border-top:1px solid #26332A}
+.pill{display:inline-block;padding:5px 14px;border:1px solid var(--trail);color:#F0A27A;font-size:16px;border-radius:999px}
+.next-grid{display:grid;grid-template-columns:1fr;gap:24px 48px;margin-top:24px}
+@media(min-width:820px){.next-grid{grid-template-columns:6fr 5fr;align-items:center}}
+.still{position:relative;aspect-ratio:16/9;overflow:hidden}
+.still svg,.still img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.still figcaption{position:absolute;right:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.next h3{font-size:clamp(44px,6vw,76px)}
+.next p{margin-top:14px;color:#CFCBBE}
+.next .meta{color:var(--dim);font-size:17px}
+.list{margin-top:72px;list-style:none;border-top:1px solid #26332A}
+.list li{border-bottom:1px solid #26332A}
+.list a{position:relative;display:grid;grid-template-columns:1fr;gap:4px 24px;padding:26px 0;text-decoration:none}
+.list a::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--trail);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.list a:hover::before{width:100%}
+.list h3{font-size:clamp(34px,4.6vw,56px);transition:transform .3s}
+.list a:hover h3{transform:translateX(10px)}
+.list .meta{color:var(--dim);font-size:17px}
+@media(min-width:720px){.list a{grid-template-columns:1fr auto;align-items:baseline}}
+
+/* ---------- mountains ---------- */
+.mountains{padding-block:clamp(64px,9vw,120px)}
+.mountains .intro{margin-top:18px;max-width:52ch}
+.g7{margin-top:56px;padding:32px clamp(20px,3vw,40px) 28px;border:1px solid var(--contour);background:rgba(255,255,255,.35)}
+.g7 h3{font-size:clamp(28px,3.4vw,40px)}
+.g7 p{margin-top:6px;font-size:17px;color:var(--slate)}
+.chain{position:relative;display:flex;justify-content:space-between;margin-top:34px;max-width:720px}
+.chain::before{content:"";position:absolute;left:14px;right:14px;top:13px;border-top:2px dashed var(--contour)}
+.node{position:relative;width:28px;height:28px;border-radius:50%;border:2px solid var(--contour);background:var(--paper)}
+.node.done{background:var(--trail);border-color:var(--trail)}
+.node.done::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--trail);opacity:.5;animation:ping 2.8s ease-out infinite}
+.trips{margin-top:56px;list-style:none;border-top:1px solid var(--ink)}
+.trips li{display:grid;grid-template-columns:1fr;gap:10px 28px;padding:26px 0;border-bottom:1px solid var(--contour)}
+.trips h3{font-size:clamp(36px,5vw,64px)}
+.trips .where{color:var(--slate);font-size:17px;margin-top:6px}
+.trips .elev{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1}
+.trips .bar{margin-top:10px;height:6px;background:var(--contour);position:relative}
+.trips .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.trips.in .bar i{width:var(--w)}
+@media(min-width:720px){.trips li{grid-template-columns:1.2fr 1fr;align-items:end}}
+
+/* ---------- mountain cards ---------- */
+.pstats{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:36px}
+.pstats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,52px);line-height:1}
+.pstats span{font-size:16px;color:var(--slate)}
+.peaks{--pg:#E6E0D1;--hand:"Caveat","Segoe Print","Bradley Hand",cursive;list-style:none;margin-top:48px;display:grid;gap:clamp(28px,4vw,48px)}
+.pcard{position:relative;display:grid;grid-template-columns:1fr;gap:28px 48px;align-items:center;padding:clamp(24px,4vw,52px) clamp(20px,4vw,56px);background-color:var(--pg);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(74,110,150,.16) 31px 32px);color:#26313A;border-radius:4px;box-shadow:0 18px 40px -24px rgba(15,29,40,.45),0 2px 6px rgba(15,29,40,.08)}
+@media(min-width:760px){
+  .pcard{grid-template-columns:5fr 7fr}
+  .pcard:nth-child(even) .pphoto{order:2}
+}
+.pphoto{display:flex;justify-content:center}
+.pol{position:relative;width:100%;max-width:340px;background:#fff;padding:12px 12px 50px;box-shadow:0 8px 18px rgba(0,0,0,.18);transform:rotate(var(--r,-2deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pcard:hover .pol{transform:rotate(0deg) translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.22)}
+.pol svg{display:block;width:100%;height:auto}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pol .cap{position:absolute;left:8px;right:8px;bottom:12px;text-align:center;white-space:nowrap;font-family:var(--hand);font-size:22px;color:#4A5560}
+.wet{position:absolute;inset:0;pointer-events:none;z-index:1}
+.wet .drop{position:absolute;border-radius:50% 50% 47% 53%/56% 56% 44% 44%;-webkit-backdrop-filter:blur(.6px) saturate(1.35) contrast(1.06);backdrop-filter:blur(.6px) saturate(1.35) contrast(1.06);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,0) 13%);box-shadow:inset 0 -1.5px 2px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.22),1px 2px 2px rgba(0,0,0,.14)}
+.wet .run{position:absolute;width:3px;height:46px;border-radius:2px;-webkit-backdrop-filter:blur(.5px) saturate(1.3);backdrop-filter:blur(.5px) saturate(1.3);background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.14));box-shadow:inset -1px 0 1px rgba(0,0,0,.14)}
+.wet .stain{position:absolute;right:8%;bottom:7px;width:74px;height:42px;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 54%,rgba(140,112,66,.22) 66%,rgba(140,112,66,0) 76%),radial-gradient(ellipse at center,rgba(170,148,104,.07),rgba(170,148,104,0) 70%);filter:blur(.5px);transform:rotate(-9deg)}
+.tape{position:absolute;top:-14px;left:50%;width:104px;height:28px;margin-left:-52px;background:rgba(205,196,160,.72);transform:rotate(-4deg)}
+.pol.empty .frame{aspect-ratio:4/5;border:2px dashed #A3A9AD;display:grid;place-items:center;font-family:var(--hand);font-size:24px;color:#8A8F93;text-align:center;padding:12px}
+.ptext{position:relative;min-width:0}
+.pdate{font-family:var(--hand);font-size:22px;color:#5A6670;line-height:1}
+.pname{font-family:var(--hand);font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;margin-top:8px}
+.psub{font-size:16px;color:#5A6670;margin-top:6px}
+.sketch{display:block;width:100%;max-width:460px;height:auto;margin-top:14px;overflow:visible}
+.pcard.pre .trace{stroke-dasharray:1;stroke-dashoffset:1}
+.pcard.pre .area,.pcard.pre .flag{opacity:0}
+.pcard.in .trace{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s cubic-bezier(.45,.05,.25,1)}
+.pcard.in .area{opacity:1;transition:opacity .8s .9s}
+.pcard.in .flag{opacity:1;transition:opacity .4s 1.5s}
+.notes{margin-top:12px;font-family:var(--hand);font-size:clamp(21px,2.2vw,25px);line-height:32px;color:#2D3E50}
+.notes .ph{color:#8A8F93}
+.stamp{position:absolute;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,32px);width:88px;height:88px;border:3px solid var(--trail);border-radius:50%;color:var(--trail);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;line-height:1.05;text-align:center;transform:rotate(-14deg);opacity:.78}
+.stamp.next{border-style:dashed;color:#5A6670;border-color:#5A6670}
+.dots{display:flex;gap:10px;margin-top:18px}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid #8A9AA6}
+.dots i.done{background:var(--trail);border-color:var(--trail)}
+@media(max-width:759px){.pol{max-width:280px}.stamp{width:72px;height:72px;font-size:15px;top:14px;right:14px;bottom:auto}.pstats{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}}
+
+/* ---------- about ---------- */
+.about{padding-block:clamp(64px,9vw,120px)}
+.about .grid{display:grid;grid-template-columns:1fr;gap:28px 72px}
+.about p+p{margin-top:1.1em}
+.about .facts{list-style:none;border-top:1px solid var(--ink)}
+.about .facts li{padding:14px 0;border-bottom:1px solid var(--contour);display:flex;justify-content:space-between;gap:16px}
+.about .facts span:first-child{color:var(--slate)}
+.about .facts span:last-child{text-align:right}
+@media(min-width:860px){.about .grid{grid-template-columns:5fr 6fr;align-items:start}}
+
+/* ---------- contact ---------- */
+.contact{background:transparent;color:var(--snow);padding-block:clamp(64px,9vw,110px)}
+.contact h2{font-size:clamp(56px,11vw,150px)}
+.contact .mail{display:inline-block;margin-top:28px;font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,60px);text-decoration:none;border-bottom:3px solid var(--trail);line-height:1.1;word-break:break-word}
+.contact .mail:hover{color:var(--trail)}
+.contact .mail{font-size:clamp(22px,3.6vw,46px)}
+.phone{margin-top:18px;font-size:clamp(20px,2.4vw,28px)}
+.phone a{text-decoration:none;border-bottom:1px solid #4A5A4D}
+.phone a:hover{border-color:var(--trail)}
+.links{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;font-size:18px}
+.links a{text-decoration:none;border-bottom:1px solid #4A5A4D}
+.links a:hover{border-color:var(--trail)}
+footer{margin-top:72px;color:var(--dim);font-size:15px}
+
+
+.subhead{font-size:clamp(34px,4.4vw,52px);margin-top:clamp(72px,9vw,112px)}
+.next{margin-top:24px}
+.earlier{margin-top:clamp(48px,6vw,72px);padding:0;border-radius:26px}
+.earlier summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:22px clamp(20px,3vw,32px)}
+.earlier summary::-webkit-details-marker{display:none}
+.earlier summary span:first-child{font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,38px);line-height:1}
+.earlier summary::after{content:"+";margin-left:auto;font-family:var(--display);font-size:32px;line-height:1;transition:transform .3s}
+.earlier[open] summary::after{transform:rotate(45deg)}
+.earlier .cnt{color:var(--dim);font-size:16px}
+.earlier ul{list-style:none;padding:0 clamp(20px,3vw,32px) 18px}
+.earlier li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.earlier .t{font-size:19px}
+.earlier .t small{display:block;font-size:15px;color:var(--dim);margin-top:2px}
+.earlier .r{color:var(--dim);font-size:17px}
+.earlier .w{margin-left:18px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--trail)}
+.earlier .w:hover{color:#F09A66}
+.film{display:flex;flex-direction:column}
+.film .status{margin-top:12px;max-width:none}
+.film .watch{display:block;margin-top:auto;padding:20px 0 8px;text-decoration:none;border-bottom:1px solid var(--trail)}
+.next.small{margin-top:24px}
+.next.small .status{margin-top:12px;max-width:62ch;width:auto}
+.next.small h3{font-size:clamp(36px,4.6vw,56px);margin-top:18px}
+.next.small .meta{margin-top:8px}
+.next.small .logline{margin-top:14px;max-width:62ch;color:#CFCBBE}
+.vm{position:fixed;inset:0;z-index:60;background:rgba(6,10,7,.94);display:grid;place-items:center;padding:clamp(12px,4vw,56px)}
+.vm[hidden]{display:none}
+.vm-box{width:min(1200px,100%);aspect-ratio:16/9;max-height:calc(100vh - 2*clamp(12px,4vw,56px));border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vm-box iframe{width:100%;height:100%;border:0;display:block}
+/* ---------- liquid glass ---------- */
+.bg{position:fixed;inset:0;z-index:0;background:var(--paper);overflow:hidden}
+.glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;pointer-events:none;animation:drift 34s ease-in-out infinite alternate}
+.g1{left:-18vmax;top:30%;background:radial-gradient(circle,rgba(210,101,47,.32),transparent 62%)}
+.g2{right:-20vmax;top:-12vmax;background:radial-gradient(circle,rgba(92,138,98,.34),transparent 62%);animation-duration:41s;animation-direction:alternate-reverse}
+.g3{left:30%;bottom:-30vmax;background:radial-gradient(circle,rgba(64,112,122,.26),transparent 62%);animation-duration:47s}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(8vmax,-6vmax)}100%{transform:translate(-6vmax,5vmax)}}
+main{position:relative;z-index:1}
+.prog{position:absolute;left:26px;right:26px;bottom:7px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;z-index:3;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#F09A66,#D2652F);box-shadow:0 0 10px rgba(240,154,102,.8);border-radius:2px}
+.nav ul a.on{color:#F09A66}
+header.nav.glass{position:sticky;top:12px;z-index:20}
+.glass{position:relative;isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-radius:28px;box-shadow:inset 0 1px 1px rgba(255,255,255,.24),inset 0 -10px 28px rgba(255,255,255,.03),0 24px 50px -26px rgba(0,0,0,.75)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.12),transparent 45%);transition:background .2s}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.28));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html.refract .nav.glass,html.refract .btn.glass{backdrop-filter:url(#lgf) blur(12px) saturate(180%)}
+.pad{padding:clamp(22px,3vw,36px)}
+
+.nav{top:12px;width:calc(min(100%,1240px) - 2*var(--gutter));margin:12px auto 0;border-radius:999px;border-bottom:0;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+.nav .wrap{padding-inline:clamp(18px,3vw,32px)}
+.btn.glass{border-radius:999px;background:linear-gradient(145deg,rgba(226,120,64,.78),rgba(190,84,36,.62));color:#FFF6EE;padding:15px 30px}
+.btn.glass:hover{background:linear-gradient(145deg,rgba(238,138,84,.85),rgba(206,98,46,.7))}
+
+.film.glass{padding:14px 14px 26px;border-radius:30px}
+.film.glass > :not(.poster){margin-inline:10px}
+.films .poster{border-radius:20px;overflow:hidden}
+.next.glass{border-top:0;padding:clamp(20px,3vw,36px)}
+.next .still{border-radius:20px;overflow:hidden}
+.cg.glass,.snd.glass{padding:clamp(14px,2vw,22px);border-radius:30px}
+.cg.glass .cap,.snd.glass .snd-head,.snd.glass .player,.snd.glass .note{margin-inline:8px}
+.cmp{border-radius:20px}
+.snd{margin-top:48px}
+.cg[hidden]{display:none}
+.ab{border-radius:999px;overflow:hidden;border-color:rgba(255,255,255,.18)}
+.about .facts{border-top-color:rgba(255,255,255,.35)}
+.about .facts li{border-bottom-color:rgba(255,255,255,.1)}
+.pstats > .glass{padding:16px 24px;border-radius:22px}
+.pcard.glass{background-color:transparent;background-image:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));color:var(--ink);border-radius:32px}
+.pcard .pdate,.pcard .psub{color:var(--dim)}
+.pcard .notes{color:var(--ink)}
+.pcard .notes .ph{color:var(--dim);opacity:.75}
+.stamp.next{color:var(--dim);border-color:var(--dim)}
+.dots i{border-color:rgba(255,255,255,.35)}
+.links a,.linkbtn{display:inline-block;padding:9px 18px;border:0;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08);transition:background .2s}
+.links a:hover,.linkbtn:hover{background:linear-gradient(145deg,rgba(226,120,64,.5),rgba(190,84,36,.35))}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+@media(max-width:759px){.summit{display:none}.glass{-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .trips .bar i{width:var(--w)}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><canvas id="topo"></canvas><span class="summit"></span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<header class="nav glass">
+  <span class="prog" aria-hidden="true"><i id="progbar"></i></span>
+  <div class="wrap">
+    <a class="mark" href="#top">Nikolai Pavlov</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#craft">Craft</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#mountains">Mountains</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Introduction">
+    <div class="wrap">
+    <h1>Nikolai Pavlov</h1>
+    <p class="lede">Documentary filmmaker in training. Filming people, events and cultures wherever the road goes.</p>
+    <div class="row">
+      <a class="btn glass" href="#work">See the work</a>
+      <p class="status">Open to a 3–4 month film production internship from January 2027.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <p class="intro">Short films and documentaries made at Sunway University, and the projects I'm working on now.</p>
+
+    <div class="films">
+      <article class="film glass">
+        <button type="button" class="poster zoomable" data-full="img/cant-beat-it-poster.jpg" aria-label="View the Can't Beat It poster full screen">
+          <img src="img/cant-beat-it-poster.jpg" alt="Poster for Can't Beat It" width="1400" height="2100" loading="lazy">
+          <span class="zoom" aria-hidden="true">View poster</span>
+        </button>
+        <h3>Can't Beat It</h3>
+        <p class="meta">Drama short, 2026<br>Director, writer, editor</p>
+        <p class="logline">A withdrawn young man struggling with grief and alcoholism moves into a new apartment, where a clash with his roommate forces him to face the pain he has been desperately trying to escape.</p>
+        <a class="watch" href="https://youtu.be/PY-e3P_u5Kg" target="_blank" rel="noopener" data-yt="PY-e3P_u5Kg">Watch the film</a>
+      </article>
+      <article class="film glass">
+        <div class="poster" role="img" aria-label="Title card for Borrowed Roofs">
+          <svg viewBox="0 0 1000 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><radialGradient id="brg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2A241C"/><stop offset="1" stop-color="#0B0A08"/></radialGradient></defs>
+            <rect width="1000" height="1500" fill="url(#brg)"/>
+            <path d="M-40 380 L180 320 L400 380 L620 320 L840 380 L1040 320" fill="none" stroke="#C9B48A" stroke-opacity="0.55" stroke-width="2"/><path d="M-40 420 L180 360 L400 420 L620 360 L840 420 L1040 360" fill="none" stroke="#C9B48A" stroke-opacity="0.42" stroke-width="2"/><path d="M-40 460 L180 400 L400 460 L620 400 L840 460 L1040 400" fill="none" stroke="#C9B48A" stroke-opacity="0.32" stroke-width="2"/><path d="M-40 500 L180 440 L400 500 L620 440 L840 500 L1040 440" fill="none" stroke="#C9B48A" stroke-opacity="0.24" stroke-width="2"/><path d="M-40 540 L180 480 L400 540 L620 480 L840 540 L1040 480" fill="none" stroke="#C9B48A" stroke-opacity="0.17" stroke-width="2"/><path d="M-40 580 L180 520 L400 580 L620 520 L840 580 L1040 520" fill="none" stroke="#C9B48A" stroke-opacity="0.12" stroke-width="2"/><path d="M-40 620 L180 560 L400 620 L620 560 L840 620 L1040 560" fill="none" stroke="#C9B48A" stroke-opacity="0.08" stroke-width="2"/>
+            <text x="500" y="150" text-anchor="middle" fill="#B9AD95" font-family="Georgia,serif" font-size="30" letter-spacing="12">A DOCUMENTARY</text>
+            <text x="500" y="1040" text-anchor="middle" fill="#EFE6D6" font-family="Georgia,serif" font-size="128" letter-spacing="4">BORROWED</text>
+            <text x="500" y="1180" text-anchor="middle" fill="#EFE6D6" font-family="Georgia,serif" font-size="128" letter-spacing="4">ROOFS</text>
+          </svg>
+        </div>
+        <h3>Borrowed Roofs</h3>
+        <p class="meta">Documentary short, 2026<br>Cinematography, editing</p>
+        <p class="logline">A documentary about Rohingya refugees making a life under borrowed roofs in Malaysia.</p>
+        <p class="meta status">Not publicly released, to protect the people in the film.</p>
+        <a href="#contact" class="watch">Request a private screening</a>
+      </article>
+      <article class="film glass">
+        <button type="button" class="poster zoomable" data-full="img/nombor-dua-poster.jpg" style="background:#742828" aria-label="View the Nombor Dua poster full screen">
+          <img src="img/nombor-dua-poster.jpg" alt="Poster for Nombor Dua" width="1400" height="1771" loading="lazy" style="object-fit:contain;background:#742828">
+          <span class="zoom" aria-hidden="true">View poster</span>
+        </button>
+        <h3>Nombor Dua</h3>
+        <p class="meta">Comedy short, 2025<br>Gaffer, assistant DoP, colorist</p>
+        <p class="logline">Wei Zheng drops into his neighbourhood Indian salon for a quick haircut, but a new barber, a language barrier and a string of strange interruptions turn it into a surreal, awkward and oddly emotional ordeal.</p>
+        <p class="meta status">Not yet released publicly.</p>
+        <a href="#contact" class="watch">Request a private screening</a>
+      </article>
+    </div>
+
+    <h3 class="subhead">Current projects</h3>
+    <div class="next small glass">
+      <span class="pill">In development</span>
+      <h3>Kinabalu</h3>
+      <p class="meta">Documentary, filming in 2027<br>Researcher, director</p>
+      <p class="logline">Thousands of people climb Mount Kinabalu every year. Who is the person leading them up? An observational portrait of one Kinabalu guide: first at home, away from the mountain, then preparing, then at work on a real ascent, through the night start to the summit.</p>
+      <p class="meta status">Working title. Choosing the guide now; filming permission from Sabah Parks in progress.</p>
+    </div>
+
+    <div class="next small glass">
+      <span class="pill">Final year project, Sunway University</span>
+      <h3>India Mabuk</h3>
+      <p class="meta">Satirical short, in development<br>Editor</p>
+      <p class="logline">A strictly sober Indian employee in a corporate office in Shah Alam tries to stay clear of the after-work drinking culture, and ends up branded by the very stereotype he was trying to avoid.</p>
+    </div>
+
+    <details class="earlier glass">
+      <summary><span>Earlier work</span><span class="cnt">5 student projects, 2024–2026</span></summary>
+      <ul>
+        <li><span class="t">Paper Shields<small>Drama, 2026</small></span><span class="r">Post-production sound</span></li>
+        <li><span class="t">Echo and Light<small>Music video, 2026</small></span><span class="r">Editing, color</span></li>
+        <li><span class="t">Collateral Scene Recreation<small>2025</small></span><span class="r">Director, editing<a class="w" href="https://www.youtube.com/watch?v=foNO4kVVpKc" target="_blank" rel="noopener" data-yt="foNO4kVVpKc">Watch</a></span></li>
+        <li><span class="t">Collector's Groove<small>Interview, 2024</small></span><span class="r">Director, cinematography, editing<a class="w" href="https://www.youtube.com/watch?v=u6QbT4MXmeI" target="_blank" rel="noopener" data-yt="u6QbT4MXmeI">Watch</a></span></li>
+        <li><span class="t">Stray No More<small>Documentary, 2024</small></span><span class="r">Cinematography</span></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1F5C78"/>
+        <stop offset=".5" stop-color="#E8A25C"/>
+        <stop offset=".78" stop-color="#F4C27A"/>
+      </linearGradient>
+      <linearGradient id="gval" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3E7A5A"/>
+        <stop offset="1" stop-color="#173826"/>
+      </linearGradient>
+      <symbol id="frame" viewBox="0 0 1600 900">
+        <rect width="1600" height="900" fill="url(#gsky)"/>
+        <circle cx="430" cy="470" r="90" fill="#FFE2A8"/>
+        <circle cx="430" cy="470" r="170" fill="#FFD08A" opacity=".25"/>
+        <path d="M0 560 L220 470 L400 520 L610 410 L820 500 L1040 380 L1260 470 L1450 400 L1600 450 L1600 900 L0 900Z" fill="#9B6A6E" opacity=".75"/>
+        <path d="M0 640 L260 560 L520 610 L760 530 L1010 600 L1280 520 L1600 590 L1600 900 L0 900Z" fill="#5E5A6E"/>
+        <path d="M0 900 L0 700 L300 650 L620 720 L900 640 L1180 700 L1600 620 L1600 900Z" fill="url(#gval)"/>
+        <path d="M980 900 L1160 690 L1240 640 L1300 660 L1600 560 L1600 900Z" fill="#0F2418"/>
+        <g fill="#0F2418">
+          <rect x="1262" y="606" width="9" height="36"/>
+          <circle cx="1266" cy="598" r="8"/>
+          <path d="M1258 612 L1250 640 L1256 641 L1262 618Z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="wrap">
+    <h2>Craft</h2>
+    <p class="intro">Sound design from my projects. Watch the scene with sound on.</p>
+
+    <div class="cg glass" hidden>
+      <div class="cmp" id="cmp" style="--pos:50%">
+        <div class="layer after"><svg aria-hidden="true"><use href="#frame"/></svg></div>
+        <div class="layer before"><svg aria-hidden="true"><use href="#frame"/></svg></div>
+        <span class="handle" aria-hidden="true"></span>
+        <span class="lbl l">Log footage</span>
+        <span class="lbl r">Graded</span>
+        <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="Compare footage before and after the color grade">
+      </div>
+      <div class="cap">
+        <h3>Color grade</h3>
+        <div>
+          <p class="ph">Placeholder frame. Replace it with a still from your project, before and after the grade.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="snd glass">
+      <div class="snd-head">
+        <h3>Sound design</h3>
+      </div>
+      <div class="vid">
+        <video id="sndvid" src="media/pusaka-sound.mp4" poster="media/pusaka-poster.jpg" preload="metadata" playsinline controls></video>
+      </div>
+      <p class="note">Full sound redesign of a scene from <i>Pusaka</i> (2019): atmosphere, Foley, effects and mix, built from scratch from sound libraries. Picture is not mine. Class assignment, Sound for Film, Sunway University. Turn your sound on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <h2>About</h2>
+    <div class="glass pad">
+      <p>I grew up in Yakutia, in a town of about 12,000 people in one of the coldest inhabited regions on Earth. Now I'm in my final year of Digital Film Production at Sunway University in Malaysia.</p>
+      <p>I want to make documentaries about people and the places they live in, especially people who live and work in the mountains. When I make a film, I want to live the process with the people in it, not just watch from behind the camera. That's the idea behind the first documentary I'm directing, which will follow one Mount Kinabalu guide from home to the summit.</p>
+      <p>Before film school I worked as a drone operator and video producer at SakhaDrone, planning and shooting aerial footage for clients and editing it for delivery.</p>
+      <ul class="facts" style="margin-top:32px">
+        <li><span>Studying</span><span>Digital Film Production, Sunway University</span></li>
+        <li><span>Graduating</span><span>August 2027</span></li>
+        <li><span>Focus</span><span>Documentary, mountain film</span></li>
+        <li><span>Experience</span><span>Drone operator and video producer, SakhaDrone, 2024</span></li>
+        <li><span>Certified</span><span>UAV operator, DaVinci Resolve</span></li>
+        <li><span>Languages</span><span>English, Russian, Yakut (elementary)</span></li>
+        <li><span>Looking for</span><span>Film production internship, Jan 2027</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mountains" id="mountains">
+  <div class="wrap">
+    <h2>Mountains</h2>
+    <p class="intro">I climb when I'm not editing. The goal before I graduate is to finish the Malaysia G7, seven of the country's toughest peaks.</p>
+    <div class="pstats"><div class="glass"><b>3</b><span>summits</span></div><div class="glass"><b>3,776 m</b><span>highest so far</span></div><div class="glass"><b>1 of 7</b><span>Malaysia G7</span></div></div>
+    <ol class="peaks" id="peaks"></ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <a class="mail" href="mailto:pavlov.nikolai.pavlovich@gmail.com">pavlov.nikolai.pavlovich@gmail.com</a>    <ul class="links">
+      <li><a href="https://t.me/PavlovKolya" target="_blank" rel="noopener">Telegram @PavlovKolya</a></li>
+      <li><a href="https://www.instagram.com/pavlov.kl/" target="_blank" rel="noopener">Instagram @pavlov.kl</a></li>
+      <li><a href="https://www.linkedin.com/in/pavlovnikolai/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/@k0wavv" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="Nikolai_Pavlov_CV.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
+    </ul>
+    <footer>© <span id="yr">2026</span> Nikolai Pavlov</footer>
+  </div>
+</section>
+
+</main>
+
+<div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-label="Film player">
+  <button type="button" class="lb-close" id="vmclose" aria-label="Close">&times;</button>
+  <div class="vm-box"><iframe id="vmframe" title="Film player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+</div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Poster, full screen">
+  <button type="button" class="lb-close" id="lbclose" aria-label="Close">&times;</button>
+  <img id="lbimg" alt="">
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---- contour map ---- */
+  var cv = document.getElementById('topo'), ctx = cv.getContext('2d');
+  var CELL = 14, W = 0, H = 0, cols = 0, rows = 0, field = null, dpr = 1;
+  var start = performance.now(), visible = true, raf = 0, last = 0;
+  var ptr = {x: 0, y: 0, tx: 0, ty: 0, s: 0, ts: 0}, PR = 150;
+  var SK = 0.45, sc = 0, sw = 0, PK = [], sumEl = document.querySelector('.summit');
+  var LEVELS = [];
+  for (var i = 0; i < 26; i++) LEVELS.push(0.05 + i * 0.04);
+
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
+    field = new Float32Array(cols * rows);
+    peaks();
+  }
+
+  /* peaks laid out down the length of the page; scrolling flies over them */
+  function peaks(){
+    PK = [{x: W * .74, y: H * .5, a: 1, w: 1}, {x: W * .42, y: H * .92, a: .55, w: .5}, {x: W * .98, y: H * .05, a: .45, w: .4}];
+    var total = document.documentElement.scrollHeight * SK + H * 1.5;
+    for (var i = 1; ; i++){
+      var y = H * (0.6 + i * 0.75); if (y > total) break;
+      PK.push({x: W * ((i % 2) ? 0.2 : 0.8) + W * 0.12 * Math.sin(i * 2.3), y: y,
+               a: 0.6 + 0.4 * Math.abs(Math.sin(i * 1.7)), w: 0.55 + 0.5 * Math.abs(Math.cos(i * 1.3))});
+    }
+  }
+
+  function build(t, amp){
+    var s2 = Math.pow(Math.max(W, 520) * 0.15, 2) * 2, off = sc, vis = [];
+    for (var q = 0; q < PK.length; q++){ var py = PK[q].y - off; if (py > -H * 0.9 && py < H * 1.9) vis.push(PK[q]); }
+    for (var j = 0; j < rows; j++){
+      for (var k = 0; k < cols; k++){
+        var x = k * CELL, y = j * CELL, yw = y + off, h = 0;
+        for (var m = 0; m < vis.length; m++){
+          var P = vis[m], dx0 = x - P.x, dy0 = yw - P.y;
+          h += P.a * Math.exp(-(dx0 * dx0 + dy0 * dy0) / (s2 * P.w));
+        }
+        var u = x / 300, v = yw / 300;
+        h += 0.05 * Math.sin(u * 3.1 + t * 0.35 + Math.sin(v * 2.3 + t * 0.2))
+           + 0.045 * Math.sin(v * 4.2 - t * 0.3 + u * 1.7)
+           + 0.025 * Math.sin((u + v) * 7.3 + t * 0.5);
+        if (ptr.s > 0.01){
+          var dx = x - ptr.x, dy = y - ptr.y;
+          h += 0.45 * ptr.s * Math.exp(-(dx * dx + dy * dy) / (2 * PR * PR));
+        }
+        field[j * cols + k] = h * amp;
+      }
+    }
+  }
+
+  function lerp(l, a, b){ return (l - a) / (b - a); }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for (var li = 0; li < LEVELS.length; li++){
+      var l = LEVELS[li], idx = (li % 5 === 0);
+      ctx.beginPath();
+      for (var j = 0; j < rows - 1; j++){
+        for (var k = 0; k < cols - 1; k++){
+          var a = field[j * cols + k], b = field[j * cols + k + 1],
+              c = field[(j + 1) * cols + k + 1], d = field[(j + 1) * cols + k];
+          var c0 = (a > l ? 8 : 0) | (b > l ? 4 : 0) | (c > l ? 2 : 0) | (d > l ? 1 : 0);
+          if (c0 === 0 || c0 === 15) continue;
+          var x0 = k * CELL, y0 = j * CELL;
+          var Tx = x0 + CELL * lerp(l, a, b), Ty = y0;
+          var Rx = x0 + CELL, Ry = y0 + CELL * lerp(l, b, c);
+          var Bx = x0 + CELL * lerp(l, d, c), By = y0 + CELL;
+          var Lx = x0, Ly = y0 + CELL * lerp(l, a, d);
+          switch (c0){
+            case 1: case 14: seg(Lx, Ly, Bx, By); break;
+            case 2: case 13: seg(Bx, By, Rx, Ry); break;
+            case 3: case 12: seg(Lx, Ly, Rx, Ry); break;
+            case 4: case 11: seg(Tx, Ty, Rx, Ry); break;
+            case 5: seg(Tx, Ty, Rx, Ry); seg(Lx, Ly, Bx, By); break;
+            case 6: case 9: seg(Tx, Ty, Bx, By); break;
+            case 7: case 8: seg(Lx, Ly, Tx, Ty); break;
+            case 10: seg(Tx, Ty, Lx, Ly); seg(Bx, By, Rx, Ry); break;
+          }
+        }
+      }
+      ctx.strokeStyle = idx ? '#55705C' : '#2F3F34';
+      ctx.lineWidth = idx ? 1.6 : 1;
+      ctx.stroke();
+    }
+  }
+  function seg(x1, y1, x2, y2){ ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+
+  function heroFade(){
+    var hh = (document.querySelector('.hero') || {offsetHeight: H}).offsetHeight || H;
+    return Math.max(0, Math.min(1, 1 - (window.scrollY - hh * 0.25) / (hh * 0.6)));
+  }
+  function setFade(){ var f = heroFade(); cv.style.opacity = f.toFixed(3); return f; }
+  function applyFade(){
+    var f = setFade();
+    if (f > 0 && visible && !raf && !reduce) raf = requestAnimationFrame(frame);
+  }
+  window.addEventListener('scroll', applyFade, {passive: true});
+  function frame(now){
+    raf = 0;
+    if (!visible) return;
+    if (setFade() === 0){ last = 0; return; }
+    var target = window.scrollY * SK, moving = Math.abs(target - sc) > 0.3 || sw > 0.002;
+    if (!moving && ptr.ts === 0 && ptr.s < 0.01 && last && now - last < 33){ raf = requestAnimationFrame(frame); return; }
+    {
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      last = now;
+      var kf = 1 - Math.exp(-dt / 0.28), ks = 1 - Math.exp(-dt / 0.6);
+      ptr.x += (ptr.tx - ptr.x) * kf;
+      ptr.y += (ptr.ty - ptr.y) * kf;
+      ptr.s += (ptr.ts - ptr.s) * ks;
+      var gap = target - sc;
+      sc += gap * (1 - Math.exp(-dt / 0.55));
+      if (sumEl) sumEl.style.transform = 'translateY(' + (-sc).toFixed(1) + 'px)';
+      sw += (Math.min(0.15, Math.abs(gap) / 900) - sw) * (1 - Math.exp(-dt / 0.6));
+      var swell = 1 + sw;
+      var el = (now - start) / 1000;
+      var rise = Math.min(1, el / 2.6);
+      var e = 1 - Math.pow(1 - rise, 3);
+      build(el, (0.3 + 0.7 * e) * swell);
+      draw();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function renderStatic(){ size(); sc = window.scrollY * SK; build(2, 1); draw(); }
+
+  function aim(e){
+    var r = cv.getBoundingClientRect();
+    ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top;
+    if (ptr.s < 0.02){ ptr.x = ptr.tx; ptr.y = ptr.ty; }
+    ptr.ts = 1;
+  }
+  if (!reduce){
+    window.addEventListener('pointermove', aim, {passive: true});
+    window.addEventListener('pointerdown', aim, {passive: true});
+    document.documentElement.addEventListener('pointerleave', function(){ ptr.ts = 0; });
+    window.addEventListener('blur', function(){ ptr.ts = 0; });
+    window.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') ptr.ts = 0; });
+    window.addEventListener('pointercancel', function(){ ptr.ts = 0; });
+  }
+
+  size();
+  if (reduce){
+    renderStatic();
+    window.addEventListener('resize', renderStatic);
+    var stq = 0;
+    window.addEventListener('scroll', function(){ if (stq) return; stq = requestAnimationFrame(function(){ stq = 0; sc = window.scrollY * SK; build(2, 1); draw(); }); }, {passive: true});
+  } else {
+    window.addEventListener('resize', function(){ size(); });
+    window.addEventListener('load', peaks);
+    setTimeout(peaks, 600);
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){
+        visible = en[0].isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(frame);
+      }).observe(cv);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  /* ---- scroll progress in the nav, and the current section ---- */
+  var bar = document.getElementById('progbar'), pv = 0, pRaf = 0;
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav ul a'));
+  var secs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function progTarget(){ var m = document.documentElement.scrollHeight - window.innerHeight; return m > 0 ? Math.min(1, Math.max(0, window.scrollY / m)) : 0; }
+  function progStep(){
+    pRaf = 0;
+    var t = progTarget();
+    pv += (t - pv) * (reduce ? 1 : 0.18);
+    if (Math.abs(t - pv) < 0.0005) pv = t;
+    bar.style.transform = 'scaleX(' + pv.toFixed(4) + ')';
+    if (pv !== t) pRaf = requestAnimationFrame(progStep);
+  }
+  function current(){
+    var line = window.innerHeight * 0.4, on = -1;
+    secs.forEach(function(sec, i){ if (sec && sec.getBoundingClientRect().top <= line) on = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('on', i === on); });
+  }
+  window.addEventListener('scroll', function(){ if (!pRaf) pRaf = requestAnimationFrame(progStep); current(); }, {passive: true});
+  window.addEventListener('resize', function(){ if (!pRaf) pRaf = requestAnimationFrame(progStep); });
+  progStep(); current();
+
+  /* ---- summit marker only on the opening screen ---- */
+  var summit = document.querySelector('.summit');
+  function summitVis(){ summit.style.opacity = window.scrollY > window.innerHeight * 0.2 ? '0' : '1'; }
+  summitVis(); window.addEventListener('scroll', summitVis, {passive: true});
+
+  /* ---- glass: light follows the pointer, refraction where the browser supports it ---- */
+  try {
+    var ua = navigator.userAgentData;
+    if (ua && ua.brands && ua.brands.some(function(b){ return /Chromium/.test(b.brand); })) document.documentElement.classList.add('refract');
+  } catch (e) {}
+  document.addEventListener('pointermove', function(e){
+    var g = e.target && e.target.closest ? e.target.closest('.glass') : null;
+    if (!g) return;
+    var r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, {passive: true});
+
+  /* ---- elevation bars fill when they scroll into view ---- */
+  var trips = document.getElementById('trips');
+  if (trips){
+    if ('IntersectionObserver' in window && !reduce){
+      var io = new IntersectionObserver(function(en){
+        if (en[0].isIntersecting){ trips.classList.add('in'); io.disconnect(); }
+      }, {threshold: 0.25});
+      io.observe(trips);
+    } else { trips.classList.add('in'); }
+  }
+
+  /* ---- in-page YouTube player ---- */
+  var vm = document.getElementById('vm'), vmf = document.getElementById('vmframe'), vmc = document.getElementById('vmclose'), vmFrom = null;
+  function openVid(id, from){
+    vmFrom = from;
+    vmf.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1';
+    vm.hidden = false; document.body.style.overflow = 'hidden'; vmc.focus();
+  }
+  function closeVid(){ vmf.src = 'about:blank'; vm.hidden = true; document.body.style.overflow = ''; if (vmFrom) vmFrom.focus(); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-yt]');
+    if (!a) return;
+    e.preventDefault(); openVid(a.getAttribute('data-yt'), a);
+  });
+  vmc.addEventListener('click', closeVid);
+  vm.addEventListener('click', function(e){ if (e.target === vm) closeVid(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !vm.hidden) closeVid(); });
+
+  /* ---- poster lightbox ---- */
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'),
+      lbclose = document.getElementById('lbclose'), opener = null, lbTimer = 0;
+  function openLb(btn){
+    opener = btn; clearTimeout(lbTimer);
+    lbimg.src = btn.dataset.full;
+    lbimg.alt = btn.dataset.alt || (btn.querySelector('img') ? btn.querySelector('img').alt : '');
+    lb.classList.toggle('doc', !!btn.dataset.doc);
+    lb.scrollTop = 0;
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function(){ lb.classList.add('open'); });
+    lbclose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open'); document.body.style.overflow = '';
+    lbTimer = setTimeout(function(){ lb.hidden = true; }, reduce ? 0 : 260);
+    if (opener) opener.focus();
+  }
+  var zs = document.querySelectorAll('.zoomable');
+  for (var zi = 0; zi < zs.length; zi++) zs[zi].addEventListener('click', function(){ openLb(this); });
+  lbclose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+  /* ---- mountain cards ---- */
+  (function(){
+    var list = document.getElementById('peaks'); if (!list) return;
+    var PEAKS = [
+      {name: 'Yong Belar', where: 'Malaysia, first of the G7', elev: 2181, date: '24 Oct 2026', time: '26 hours', km: '18.4', gain: 967, lo: 1544, hi: 2217, prof: [1544, 1564, 1598, 1629, 1632, 1635, 1641, 1666, 1679, 1660, 1654, 1676, 1719, 1716, 1691, 1694, 1654, 1620, 1626, 1657, 1651, 1669, 1657, 1629, 1626, 1648, 1694, 1744, 1784, 1824, 1846, 1836, 1852, 1901, 1908, 1908, 1911, 1898, 1917, 1935, 1926, 1923, 1939, 1957, 1985, 2013, 2025, 2053, 2118, 2167, 2211, 2217, 2195, 2155, 2096, 2072, 2047, 2019, 2010, 1982, 1957, 1954, 1939, 1920, 1923, 1911, 1889, 1895, 1898, 1895, 1892, 1908, 1917, 1908, 1895, 1883, 1895, 1874, 1840, 1833, 1840, 1843, 1836, 1818, 1796, 1768, 1728, 1676, 1672, 1669, 1672, 1666, 1657, 1651, 1660, 1648, 1620, 1617, 1620, 1620, 1623, 1657, 1694, 1694, 1716, 1713, 1669, 1654, 1663, 1679, 1679, 1666, 1645, 1626, 1641, 1632, 1638, 1611, 1570, 1546], photo: 'img/yong-belar.jpg', with: 'guide Azwan and a group of hikers', alt: 'Nikolai holding the Gunung Yong Belar 2181 metre summit sign in the fog', sky: ['#B9CFC4', '#EEF2EC'], hill: '#2F5B3E', r: '-2deg', note: 'First peak of the Malaysia G7.'},
+      {name: 'Mount Fuji', where: 'Japan', elev: 3776, date: '24 Aug 2026', time: '12 hours', km: '17.3', gain: 1558, lo: 2192, hi: 3847, prof: [2192, 2192, 2199, 2199, 2222, 2259, 2274, 2296, 2296, 2334, 2356, 2393, 2423, 2460, 2498, 2535, 2580, 2609, 2647, 2691, 2721, 2788, 2818, 2855, 2893, 2960, 3027, 3057, 3109, 3139, 3198, 3236, 3266, 3295, 3340, 3392, 3407, 3437, 3474, 3504, 3504, 3526, 3564, 3601, 3638, 3676, 3728, 3780, 3795, 3795, 3795, 3802, 3787, 3802, 3818, 3820, 3822, 3824, 3847, 3840, 3810, 3795, 3817, 3787, 3780, 3795, 3795, 3795, 3787, 3765, 3728, 3690, 3661, 3631, 3586, 3541, 3504, 3459, 3400, 3355, 3310, 3280, 3073, 3042, 2997, 2960, 2923, 2893, 2848, 2818, 2781, 2751, 2721, 2691, 2662, 2639, 2595, 2565, 2527, 2505, 2453, 2431, 2393, 2371, 2371, 2356, 2349, 2304, 2289, 2281, 2267, 2214, 2207, 2192, 2199, 2207, 2222, 2229, 2214, 2199], photo: 'img/fuji.jpg', with: 'Mark', alt: 'Nikolai and Mark at the Kengamine summit marker on Mount Fuji', sky: ['#E8A469', '#F6D7B0'], hill: '#4C4E66', r: '2deg', note: 'Six days after my first summit, straight to the highest peak in Japan.'},
+      {name: 'Mount Mitake', where: 'Japan', elev: 929, date: '18 Aug 2026', km: '16.4', gain: 1271, lo: 177, hi: 970, prof: [398, 406, 452, 502, 498, 488, 466, 441, 406, 363, 320, 277, 245, 223, 206, 198, 198, 195, 191, 184, 181, 177, 181, 195, 198, 198, 198, 198, 202, 206, 231, 266, 309, 338, 348, 359, 402, 470, 559, 616, 638, 652, 720, 802, 856, 870, 888, 909, 888, 863, 909, 906, 874, 870, 881, 881, 877, 888, 899, 881, 859, 884, 888, 895, 913, 952, 970, 970, 970, 970, 945, 927, 916, 895, 891, 891, 895, 913, 927, 916, 920, 924, 888, 877, 888, 877, 856, 820, 806, 799, 813, 799, 799, 802, 795, 799, 752, 738, 745, 770, 781, 806, 870, 838, 820, 884, 899, 934, 920, 941, 924, 913, 888, 859, 856, 866, 877, 881, 866, 868], photo: 'img/mitake.jpg', with: 'Mark',  alt: 'Nikolai and Mark on the summit steps of Mount Mitake', sky: ['#9CC3D9', '#E5EEF0'], hill: '#4E7A55', r: '-3deg', note: 'My first mountain summit. Low, but still a summit.'}
+    ];
+    function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function scene(p){
+      var top = 430 - (p.elev / 4100) * 330;
+      var snow = p.elev > 3000 ? '<path d="M175 ' + (top + 34) + ' L200 ' + top + ' L226 ' + (top + 34) + ' L212 ' + (top + 28) + ' L200 ' + (top + 40) + ' L188 ' + (top + 28) + 'Z" fill="#F4F4F0"/>' : '';
+      return '<svg viewBox="0 0 400 500" aria-hidden="true">' +
+        '<rect width="400" height="500" fill="' + p.sky[1] + '"/><rect width="400" height="230" fill="' + p.sky[0] + '" opacity=".75"/>' +
+        '<path d="M0 500 L0 440 L70 410 L130 ' + (top + 90) + ' L200 ' + top + ' L270 ' + (top + 80) + ' L330 400 L400 430 L400 500Z" fill="' + p.hill + '"/>' + snow +
+        '<path d="M0 500 L0 470 L120 450 L240 468 L400 445 L400 500Z" fill="#1F2A26" opacity=".55"/></svg>';
+    }
+    function wet(){
+      var d = [[16, 20, 15], [60, 11, 9], [73, 44, 19], [28, 57, 11], [50, 70, 13], [40, 33, 7], [86, 64, 8]];
+      var h = '<span class="wet" aria-hidden="true">';
+      d.forEach(function(q){ h += '<i class="drop" style="left:' + q[0] + '%;top:' + q[1] + '%;width:' + q[2] + 'px;height:' + Math.round(q[2] * 1.08) + 'px"></i>'; });
+      h += '<i class="run" style="left:83%;top:22%"></i><i class="drop" style="left:82.4%;top:calc(22% + 42px);width:10px;height:12px"></i><i class="stain"></i></span>';
+      return h;
+    }
+    function silhouette(p){
+      var a = p.sil, n = a.length, d = '', mi = 0;
+      for (var k = 0; k < n; k++){ d += (k ? ' L' : 'M') + (k / (n - 1) * 300).toFixed(1) + ' ' + (100 - a[k] * 90).toFixed(1); if (a[k] > a[mi]) mi = k; }
+      var fx = (mi / (n - 1) * 300), fy = 100 - a[mi] * 90;
+      return '<svg class="sketch" viewBox="0 0 300 118" aria-label="Silhouette of ' + p.name + '">' +
+        '<path class="area" d="' + d + ' L300 100 L0 100Z" fill="rgba(210,101,47,.18)"/>' +
+        '<path class="trace" pathLength="1" d="' + d + '" fill="none" stroke="#E9E4D8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<g class="flag"><line x1="' + fx + '" y1="' + fy + '" x2="' + fx + '" y2="' + (fy - 18) + '" stroke="#E9E4D8" stroke-width="1.5"/>' +
+        '<path d="M' + fx + ' ' + (fy - 18) + ' L' + (fx + 14) + ' ' + (fy - 13.5) + ' L' + fx + ' ' + (fy - 9) + 'Z" fill="#D2652F"/>' +
+        '<text x="' + (fx + 20) + '" y="' + (fy - 8) + '" font-family="Caveat,cursive" font-size="18" fill="#E9E4D8">' + fmt(p.elev) + ' m</text></g>' +
+        '<line x1="0" y1="100" x2="300" y2="100" stroke="rgba(233,228,216,.5)" stroke-width="1"/></svg>';
+    }
+    function sketch(p){
+      if (p.sil) return silhouette(p);
+      var pr = p.prof, n = pr.length, X = function(k){ return (k / (n - 1) * 300).toFixed(1); },
+          Y = function(e){ return (96 - (e - p.lo) / (p.hi - p.lo) * 76).toFixed(1); };
+      var line = '', mi = 0;
+      for (var k = 0; k < n; k++){ line += (k ? ' L' : 'M') + X(k) + ' ' + Y(pr[k]); if (pr[k] > pr[mi]) mi = k; }
+      var fx = +X(mi), fy = +Y(pr[mi]);
+      return '<svg class="sketch" viewBox="0 0 300 118" aria-label="Trail elevation profile, ' + p.km + ' km, from ' + fmt(p.lo) + ' to ' + fmt(p.hi) + ' m">' +
+        '<path class="area" d="' + line + ' L300 100 L0 100Z" fill="rgba(210,101,47,.18)"/>' +
+        '<path class="trace" pathLength="1" d="' + line + '" fill="none" stroke="#E9E4D8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<g class="flag"><line x1="' + fx + '" y1="' + fy + '" x2="' + fx + '" y2="' + (fy - 18) + '" stroke="#E9E4D8" stroke-width="1.5"/>' +
+        '<path d="M' + fx + ' ' + (fy - 18) + ' L' + (fx + 14) + ' ' + (fy - 13.5) + ' L' + fx + ' ' + (fy - 9) + 'Z" fill="#D2652F"/></g>' +
+        '<line x1="0" y1="100" x2="300" y2="100" stroke="rgba(233,228,216,.5)" stroke-width="1"/>' +
+        '<text x="0" y="115" font-family="Caveat,cursive" font-size="15" fill="#97A391">0 km</text>' +
+        '<text x="150" y="115" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#97A391">trail profile</text>' +
+        '<text x="300" y="115" text-anchor="end" font-family="Caveat,cursive" font-size="15" fill="#97A391">' + p.km + ' km</text>' +
+        '<text x="300" y="' + (Y(p.hi) - 4) + '" text-anchor="end" font-family="Caveat,cursive" font-size="15" fill="#97A391">' + fmt(p.hi) + ' m</text></svg>';
+    }
+    var nextCard = '<li class="pcard glass">' +
+      '<div class="pphoto"><figure class="pol empty" style="--r:1.5deg"><span class="tape"></span><div class="frame">space for the next summit photo</div><figcaption class="cap">coming soon</figcaption></figure></div>' +
+      '<div class="ptext"><p class="pdate">before graduation, 2027</p><h3 class="pname">Next summits</h3><p class="psub">Malaysia G7, one of seven done</p>' +
+      '<div class="dots" role="img" aria-label="One of seven G7 peaks done"><i class="done"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<div class="notes" style="margin-top:20px">Yong Belar, done</div></div>' +
+      '<div class="stamp next">NEXT</div></li>';
+    var html = '';
+    PEAKS.forEach(function(p){
+      html += '<li class="pcard glass">' +
+        '<div class="pphoto"><figure class="pol" style="--r:' + p.r + '"><span class="tape"></span>' + (p.photo ? '<img src="' + p.photo + '" alt="' + p.alt + '" loading="lazy">' : scene(p)) + (p.wet ? wet() : '') + '<figcaption class="cap">' + p.name + '</figcaption></figure></div>' +
+        '<div class="ptext"><p class="pdate">' + p.date + '</p><h3 class="pname">' + p.name + '</h3><p class="psub">' + p.where + ', ' + fmt(p.elev) + ' m</p>' + sketch(p) +
+        '<div class="notes">' + (p.note ? p.note + '<br>' : '') + (p.time ? 'Hiking time: ' + p.time + '<br>' : '') + 'Trail: ' + p.km + ' km, +' + fmt(p.gain) + ' m climbed<br>With: ' + (p.with || '<span class="ph">add</span>') + '</div></div>' +
+        '<div class="stamp">SUM<br>MIT</div></li>';
+    });
+    list.innerHTML = html + nextCard;
+    if (!reduce && 'IntersectionObserver' in window){
+      var cards = list.querySelectorAll('.pcard');
+      var cio2 = new IntersectionObserver(function(en){
+        en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.remove('pre'); x.target.classList.add('in'); cio2.unobserve(x.target); } });
+      }, {threshold: 0.35});
+      cards.forEach(function(c){ if (c.getBoundingClientRect().top > window.innerHeight){ c.classList.add('pre'); cio2.observe(c); } });
+    }
+  })();
+
+  /* ---- before / after slider ---- */
+  var cmp = document.getElementById('cmp'), cr = document.getElementById('cmpr'), touched = false;
+  function setPos(v){ cmp.style.setProperty('--pos', v + '%'); cr.value = v; }
+  cr.addEventListener('input', function(){ touched = true; setPos(+cr.value); });
+  if (!reduce && 'IntersectionObserver' in window){
+    var cio = new IntersectionObserver(function(en){
+      if (!en[0].isIntersecting) return;
+      cio.disconnect();
+      var t0 = performance.now();
+      (function hint(now){
+        if (touched) return;
+        var p = Math.min(1, (now - t0) / 1800);
+        var v = 50 + 28 * Math.sin(p * Math.PI * 2) * (1 - p);
+        setPos(Math.round(v * 10) / 10);
+        if (p < 1) requestAnimationFrame(hint);
+      })(t0);
+    }, {threshold: 0.6});
+    cio.observe(cmp);
+  }
+
+
+})();
+</script>
+</body>
+</html>
